@@ -94,7 +94,7 @@ a { color: inherit; }
 .reader-shell.explanation-open { grid-template-columns: minmax(550px, 1.32fr) minmax(360px, .68fr); }
 .main-paper { min-width: 0; min-height: 800px; padding: 68px 7vw 86px; background: var(--paper); }
 .reader-shell.explanation-open .main-paper { padding-left: 5vw; padding-right: 5vw; }
-.stage-view, .discover-layout { max-width: 1060px; margin: 0 auto; }
+.stage-view, .discover-layout { width: 100%; max-width: 1060px; min-width: 0; margin: 0 auto; }
 
 .workflow-list { width: 100%; max-width: 1180px; min-width: 0; margin: 0 auto; display: grid; gap: 12px; }
 .workflow-section { width: 100%; min-width: 0; scroll-margin-top: 84px; border: 1px solid var(--line-dark); background: var(--white); }
@@ -118,8 +118,8 @@ a { color: inherit; }
 .workflow-content { width: 100%; min-width: 0; padding: 52px clamp(25px, 4.5vw, 66px) 65px; border-top: 1px solid var(--line); background: var(--paper); }
 
 .tex { display: inline-block; max-width: 100%; vertical-align: -.08em; }
-.tex-display { width: 100%; min-width: 0; display: block; margin: 24px 0; padding: 17px 18px; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; background: #edf1eb; border-left: 2px solid #7fa59d; color: var(--deep); font-size: 1.02em; }
-.tex-display .katex-display { min-width: max-content; margin: 0; }
+.tex-display { width: 100%; max-width: 100%; min-width: 0; display: block; margin: 24px 0; padding: 17px 18px; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; background: #edf1eb; border-left: 2px solid #7fa59d; color: var(--deep); font-size: 1.02em; }
+.tex-display .katex-display { width: max-content; min-width: 100%; margin: 0; }
 
 .problem-card { width: 100%; min-width: 0; padding: 31px 36px 30px; background: var(--white); border: 1px solid var(--line-dark); }
 .card-label { margin-bottom: 20px; color: #55766f; font: 800 9px/1 Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
@@ -158,8 +158,9 @@ a { color: inherit; }
 .reveal-button { width: 100%; margin-top: 10px; padding: 13px 15px; background: var(--gold); border-color: #977815; color: var(--deep); text-align: left; }
 .reveal-button:hover { background: #f5d875; }
 
-.discover-layout { display: grid; gap: 58px; }
-.proof-article { max-width: 840px; counter-reset: proof-step; }
+.discover-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 58px; }
+.proof-article { width: 100%; max-width: 840px; min-width: 0; counter-reset: proof-step; }
+.proof-article > * { max-width: 100%; min-width: 0; }
 .proof-article h2 { margin: 0 0 29px; color: var(--deep); font-size: clamp(35px, 4.6vw, 57px); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
 .proof-article > p:not(.eyebrow):not(.highlight-help) { min-height: 36px; margin: 0 0 21px; padding-left: 44px; position: relative; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.7; counter-increment: proof-step; }
 .proof-article > p:not(.eyebrow):not(.highlight-help)::before { content: counter(proof-step); width: 25px; height: 25px; position: absolute; top: .32em; left: 0; display: grid; place-items: center; border: 1px solid #91aaa3; color: #52766f; font: 800 9px/1 Arial, sans-serif; }
@@ -231,7 +232,7 @@ a { color: inherit; }
 .mod-buttons button { padding: 7px 9px; border: 1px solid #9fb1a8; background: var(--white); font-size: 9px; cursor: pointer; }
 .mod-buttons button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: white; }
 .residue-note { margin: -10px 0 15px; color: #526761; font-size: 10px; }
-.residue-table { max-height: 340px; overflow: auto; border: 1px solid #b0beb7; background: var(--white); }
+.residue-table { width: 100%; max-width: 100%; min-width: 0; max-height: 340px; overflow: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; border: 1px solid #b0beb7; background: var(--white); }
 .residue-row { min-width: 490px; display: grid; grid-template-columns: 50px repeat(3, 1fr) 92px; border-top: 1px solid #d8ddd7; }
 .residue-row:first-child { border-top: 0; }
 .residue-row span { padding: 8px 9px; border-left: 1px solid #e1e4df; color: #415552; font-size: 10px; text-align: center; }
@@ -351,7 +352,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .problem-masthead h2 { font-size: clamp(29px, 9.3vw, 39px); line-height: 1.04; overflow-wrap: anywhere; }
   .problem-count { display: none; }
   .main-paper, .reader-shell.explanation-open .main-paper { padding: 30px 14px 54px; }
-  .workflow-section, .workflow-header, .workflow-toggle, .workflow-content, .stage-view, .discover-layout, .problem-card, .lab, .pigeonhole-figure { width: 100%; max-width: 100%; min-width: 0; }
+  .workflow-list, .workflow-section, .workflow-header, .workflow-toggle, .workflow-content, .stage-view, .discover-layout, .proof-article, .proof-article > *, .problem-card, .lab, .pigeonhole-figure, .recap-view, .teach-view, .residue-table, .geometry-lab, .slider-pair, .meter-grid, .value-grid, .substitution-tabs, .branch-map, .proof-close { width: 100%; max-width: 100%; min-width: 0; }
   .workflow-header { grid-template-columns: minmax(0, 1fr); }
   .workflow-toggle { min-height: 68px; padding: 0 14px; grid-template-columns: 28px 1fr 28px; gap: 8px; }
   .workflow-name { display: grid; gap: 4px; }
@@ -364,6 +365,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .problem-card { padding: 23px 18px; overflow: hidden; }
   .problem-card p { font-size: clamp(17px, 5.2vw, 21px); }
   .problem-card .tex-display { max-width: 100%; font-size: .98em; }
+  .problem-card .tex-display .katex { font-size: .9em; }
   .problem-actions { align-items: start; flex-direction: column; }
   .section-heading { align-items: start; flex-direction: column; gap: 9px; }
   .proof-article > p:not(.eyebrow):not(.highlight-help) { padding-left: 36px; }
@@ -402,6 +404,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .workflow-content { padding: 26px 11px 38px; }
   .proof-article > p:not(.eyebrow):not(.highlight-help) { padding-left: 32px; font-size: 17px; line-height: 1.62; }
   .tex-display { padding: 13px 11px; }
+  .proof-article .tex-display .katex, .equation-output .tex-display .katex, .explain-copy .tex-display .katex { font-size: .88em; }
   .figure-drawers > div { grid-template-columns: 1fr; }
   .drawer.collision { grid-column: auto; }
   .meter-grid, .value-grid { grid-template-columns: 1fr; }
