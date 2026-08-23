@@ -78,10 +78,10 @@ function BlogPostCard({
 }) {
   const badge =
     post.kind === 'markdown'
-      ? 'Post'
+      ? 'Writing'
       : post.kind === 'pdf'
         ? 'PDF'
-        : 'Interactive post'
+        : 'Interactive notebook'
   const excerpt =
     post.kind === 'markdown'
       ? post.summary ??
@@ -98,7 +98,9 @@ function BlogPostCard({
         href={post.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="blog-card blog-card--external-link"
+        className={`blog-card blog-card--external-link${
+          post.kind === 'interactive' ? ' blog-card--notebook' : ''
+        }`}
       >
         <span className="blog-card-badge">{badge}</span>
         <h3 className="blog-card-title">{post.title}</h3>
@@ -237,6 +239,9 @@ export function BlogMode({ selectedSlug, onSelectSlug }: BlogModeProps) {
     [posts, selectedSlug],
   )
 
+  const writing = filtered.filter((post) => post.kind !== 'interactive')
+  const notebooks = filtered.filter((post) => post.kind === 'interactive')
+
   if (selectedSlug && !selected) {
     return (
       <div className="blog-mode">
@@ -262,7 +267,7 @@ export function BlogMode({ selectedSlug, onSelectSlug }: BlogModeProps) {
         <div className="blog-index-intro">
           <h2 className="blog-index-title">Notes and Writing</h2>
           <p className="blog-index-lede">
-            I will post some of the cooler things I do and learn (and I end up doing a writeup for) here!
+            Essays, technical notes, and longer writeups.
           </p>
         </div>
         <label className="blog-search">
@@ -276,6 +281,14 @@ export function BlogMode({ selectedSlug, onSelectSlug }: BlogModeProps) {
             autoComplete="off"
           />
         </label>
+        <nav className="blog-collection-nav" aria-label="Blog collections">
+          <button type="button" disabled={writing.length === 0} onClick={() => document.getElementById('writing-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            Writing <span>{writing.length}</span>
+          </button>
+          <button type="button" disabled={notebooks.length === 0} onClick={() => document.getElementById('notebooks-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            Interactive Notebooks <span>{notebooks.length}</span>
+          </button>
+        </nav>
       </header>
 
       {filtered.length === 0 ? (
@@ -285,14 +298,45 @@ export function BlogMode({ selectedSlug, onSelectSlug }: BlogModeProps) {
             : 'No posts match your search.'}
         </p>
       ) : (
-        <div className="blog-grid">
-          {filtered.map((post) => (
-            <BlogPostCard
-              key={`${post.kind}-${post.slug}`}
-              post={post}
-              onOpenMarkdown={(slug) => onSelectSlug(slug)}
-            />
-          ))}
+        <div className="blog-collections">
+          {writing.length > 0 && (
+            <section className="blog-collection" aria-labelledby="writing-heading">
+              <div className="blog-collection-heading">
+                <h3 id="writing-heading">Writing</h3>
+                <span>{writing.length}</span>
+              </div>
+              <div className="blog-grid">
+                {writing.map((post) => (
+                  <BlogPostCard
+                    key={`${post.kind}-${post.slug}`}
+                    post={post}
+                    onOpenMarkdown={(slug) => onSelectSlug(slug)}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {notebooks.length > 0 && (
+            <section className="blog-collection blog-collection--notebooks" aria-labelledby="notebooks-heading">
+              <div className="blog-collection-heading">
+                <div>
+                  <h3 id="notebooks-heading">Interactive Notebooks</h3>
+                  <p>Made with AI</p>
+                </div>
+                <span>{notebooks.length}</span>
+              </div>
+              <div className="blog-grid blog-grid--notebooks">
+                {notebooks.map((post) => (
+                  <BlogPostCard
+                    key={`${post.kind}-${post.slug}`}
+                    post={post}
+                    onOpenMarkdown={(slug) => onSelectSlug(slug)}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       )}
     </div>

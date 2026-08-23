@@ -6,6 +6,13 @@
       "date": "2026-08-12",
       "path": "grand-mca-challenge-counterexamples/",
       "description": "An interactive notebook on Reed–Solomon codes, correlated agreement, and locator-polynomial counterexamples."
+    },
+    {
+      "slug": "vso-proof-lab",
+      "title": "VSO Proof Lab",
+      "date": "2026-08-23",
+      "path": "vso-proof-lab/",
+      "description": "A guided French-language problem-solving lab for olympiad students, with timed stages, complete solutions, and focused explanations."
     }
   ]
 }

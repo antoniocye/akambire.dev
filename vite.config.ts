@@ -1,5 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
+
+const fromProjectRoot = (path: string) =>
+  fileURLToPath(new URL(path, import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -10,4 +14,12 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      input: {
+        site: fromProjectRoot('./index.html'),
+        vsoProofLab: fromProjectRoot('./blog/vso-proof-lab/index.html'),
+      },
+    },
+  },
 })

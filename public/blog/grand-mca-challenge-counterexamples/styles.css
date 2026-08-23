@@ -27,6 +27,33 @@ body {
   margin: 0;
 }
 
+.notebook-site-nav {
+  align-items: center;
+  background: rgba(247, 245, 239, .94);
+  border-bottom: 1px solid rgba(25, 32, 51, .18);
+  display: flex;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  justify-content: space-between;
+  letter-spacing: .08em;
+  min-height: 52px;
+  padding: 0 max(20px, calc((100vw - 1120px) / 2 + 46px));
+  position: sticky;
+  text-transform: uppercase;
+  top: 0;
+  z-index: 20;
+}
+
+.notebook-site-nav a {
+  text-decoration: none;
+}
+
+.notebook-site-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 a,
 a:visited {
   color: inherit;
@@ -47,6 +74,34 @@ main.content {
   margin: 0 auto;
   max-width: 1120px;
   padding: 30px 46px 54px;
+}
+
+@media (max-width: 560px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .notebook-site-nav {
+    font-size: 8px;
+    padding-inline: 16px;
+  }
+
+  .notebook {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 24px 14px 42px;
+  }
+
+  .equation-section,
+  .map-formula,
+  .map-shell {
+    max-width: 100%;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 h1 {
