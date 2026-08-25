@@ -9,10 +9,17 @@
     },
     {
       "slug": "vso-proof-lab",
-      "title": "VSO Proof Lab",
+      "title": "VSO Proof Lab · Jour 1",
       "date": "2026-08-25",
       "path": "vso-proof-lab/",
-      "description": "A two-day French-language proof lab with fifteen olympiad problems, timed stages, complete solutions, and focused explanations."
+      "description": "Five olympiad problems in French, with timed stages, progressive hints, complete solutions, and recap questions."
+    },
+    {
+      "slug": "vso-proof-lab-jour-2",
+      "title": "VSO Proof Lab · Jour 2",
+      "date": "2026-08-25",
+      "path": "vso-proof-lab/jour-2/",
+      "description": "Ten olympiad problems in French that build on Day 1, with timed stages, progressive hints, complete solutions, and recap questions."
     }
   ]
 }
