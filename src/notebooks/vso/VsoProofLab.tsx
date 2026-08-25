@@ -44,7 +44,7 @@ const problems: Problem[] = [
       <>Lorsque deux sous-ensembles ont la même somme, soustrais aux deux membres la somme des éléments de leur intersection.</>,
     ],
     recapQuestions: [
-      "Énonce le principe des tiroirs avec tes propres mots, puis en termes d’application non injective.",
+      "Énonce le principe des tiroirs avec tes propres mots.",
       "Quels sont les objets et quels sont les tiroirs dans cette démonstration ?",
       "Pourquoi un ensemble de dix éléments possède-t-il 2¹⁰−1 sous-ensembles non vides ?",
       "Pourquoi la somme des éléments d’un sous-ensemble ne peut-elle pas dépasser 945 ? Où utilise-t-on le fait que les dix entiers sont distincts et compris entre 10 et 99 ?",
@@ -194,7 +194,7 @@ function SectionTimer({ label, duration }: { label: string; duration: number }) 
 }
 
 const explanationMeta: Record<string, { title: string }> = {
-  subset: { title: "Sous-ensemble et partie" },
+  subset: { title: "Sous-ensemble" },
   pigeonhole: { title: "Le principe des tiroirs" },
   cancellation: { title: "Pourquoi retirer l’intersection ?" },
   exponential: { title: "Pourquoi y a-t-il 2ⁿ sous-ensembles ?" },
@@ -268,7 +268,7 @@ function Drill(props: { children: ReactNode; to: string; onOpen: (id: string) =>
 function ExplanationBody({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
   switch (id) {
     case "subset":
-      return <div className="explain-copy"><p>Un <strong>sous-ensemble</strong> d’un ensemble <Tex>{String.raw`E`}</Tex>, aussi appelé une <strong>partie</strong> de <Tex>{String.raw`E`}</Tex>, est un ensemble <Tex>{String.raw`A`}</Tex> dont tous les éléments appartiennent à <Tex>{String.raw`E`}</Tex>. On écrit alors <Tex>{String.raw`A\subseteq E`}</Tex>. Les deux termes sont synonymes ; la suite emploie « sous-ensemble ».</p><p>Si <Tex>{String.raw`E=\{a,b,c\}`}</Tex>, ses huit sous-ensembles sont :</p><Tex display>{String.raw`\begin{gathered}\varnothing,\{a\},\{b\},\{c\},\\\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}.\end{gathered}`}</Tex><p>L’ensemble de tous les sous-ensembles de <Tex>{String.raw`E`}</Tex> s’appelle l’<strong>ensemble des parties</strong> de <Tex>{String.raw`E`}</Tex> et se note <Tex>{String.raw`\mathcal P(E)`}</Tex>. L’ensemble vide est un sous-ensemble de <Tex>{String.raw`E`}</Tex> ; un sous-ensemble non vide contient au moins un élément.</p><div className="why"><b>Rôle ici</b> À chaque sous-ensemble non vide, on associera la somme de ses éléments.</div><Drill to="exponential" onOpen={onOpen}>Pourquoi <Tex>{String.raw`\operatorname{card}\mathcal P(E)=2^n`}</Tex> ?</Drill></div>;
+      return <div className="explain-copy"><p>Un <strong>sous-ensemble</strong> d’un ensemble <Tex>{String.raw`E`}</Tex> est un ensemble <Tex>{String.raw`A`}</Tex> dont tous les éléments appartiennent à <Tex>{String.raw`E`}</Tex>. On écrit alors <Tex>{String.raw`A\subseteq E`}</Tex>.</p><p>Si <Tex>{String.raw`E=\{a,b,c\}`}</Tex>, ses huit sous-ensembles sont :</p><Tex display>{String.raw`\begin{gathered}\varnothing,\{a\},\{b\},\{c\},\\\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}.\end{gathered}`}</Tex><p>L’ensemble de tous les sous-ensembles de <Tex>{String.raw`E`}</Tex> se note <Tex>{String.raw`\mathcal P(E)`}</Tex>. L’ensemble vide est un sous-ensemble de <Tex>{String.raw`E`}</Tex> ; un sous-ensemble non vide contient au moins un élément.</p><div className="why"><b>Rôle ici</b> À chaque sous-ensemble non vide, on associera la somme de ses éléments.</div><Drill to="exponential" onOpen={onOpen}>Pourquoi <Tex>{String.raw`\operatorname{card}\mathcal P(E)=2^n`}</Tex> ?</Drill></div>;
     case "exponential":
       return <div className="explain-copy"><p>Pour chacun des <Tex>{String.raw`n`}</Tex> éléments, il y a deux choix indépendants : l’élément appartient au sous-ensemble, ou il n’y appartient pas. Le principe multiplicatif donne donc <Tex>{String.raw`2\times2\times\cdots\times2=2^n`}</Tex> sous-ensembles.</p><p>Ici, il y a <Tex>{String.raw`2^{10}-1=1023`}</Tex> sous-ensembles non vides. La somme des éléments d’un sous-ensemble est un entier compris entre <Tex>{String.raw`1`}</Tex> et <Tex>{String.raw`945`}</Tex> : elle ne peut donc prendre qu’au plus <Tex>{String.raw`945`}</Tex> valeurs.</p><Drill to="pigeonhole" onOpen={onOpen}>Transformer ce déséquilibre en répétition</Drill></div>;
     case "pigeonhole":
@@ -615,8 +615,25 @@ export default function Home() {
   const [openStages, setOpenStages] = useState<Stage[]>([]);
   const [activeExplanation, setActiveExplanation] = useState<string | null>(null);
   const problem = problems[activeProblemIndex];
+
+  useEffect(() => {
+    const requestedProblem = new URLSearchParams(window.location.search).get("probleme");
+    const requestedIndex = problems.findIndex((item) => item.id === requestedProblem);
+    if (requestedIndex < 0) return;
+    const frame = window.requestAnimationFrame(() => setActiveProblemIndex(requestedIndex));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const openExplanation = (id: string) => setActiveExplanation((active) => active === id ? null : id);
-  const switchProblem = (index: number) => { setActiveProblemIndex(index); setOpenStages([]); setActiveExplanation(null); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const switchProblem = (index: number) => {
+    setActiveProblemIndex(index);
+    setOpenStages([]);
+    setActiveExplanation(null);
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set("probleme", problems[index].id);
+    window.history.replaceState(null, "", `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const toggleStage = (next: Stage) => {
     const isOpen = openStages.includes(next);
     setOpenStages((open) => isOpen ? open.filter((item) => item !== next) : [...open, next]);
@@ -626,7 +643,10 @@ export default function Home() {
   return <main id="top">
     <header className="site-header">
       <a className="wordmark" href="#top"><span className="mark">VSO</span><span><b>VSO Proof Lab</b><small>Un projet de CMath Burkina</small></span></a>
-      <a className="notebook-back" href="/#blog">← Interactive Notebooks</a>
+      <nav className="notebook-actions" aria-label="Navigation du cahier">
+        <a className="day-link" href="/blog/vso-proof-lab/jour-2/">Jour 2</a>
+        <a className="notebook-back" href="/#blog">← Interactive Notebooks</a>
+      </nav>
     </header>
 
     <nav className="problem-tabs" aria-label="Problèmes">
