@@ -19,6 +19,7 @@ type InteractiveManifest = {
     date: string
     path: string
     description?: string
+    sortOrder?: number
   }>
 }
 
@@ -104,11 +105,16 @@ export function getInteractivePosts(): BlogPost[] {
     date: p.date,
     url: `/blog/${p.path}`,
     description: p.description,
+    sortOrder: p.sortOrder,
   }))
 }
 
 export function getAllPosts(): BlogPost[] {
-  return [...getMarkdownPosts(), ...getPdfPosts(), ...getInteractivePosts()].sort((a, b) =>
-    b.date.localeCompare(a.date),
-  )
+  return [...getMarkdownPosts(), ...getPdfPosts(), ...getInteractivePosts()].sort((a, b) => {
+    const byDate = b.date.localeCompare(a.date)
+    if (byDate !== 0) return byDate
+    const aOrder = a.kind === 'interactive' ? (a.sortOrder ?? 0) : 0
+    const bOrder = b.kind === 'interactive' ? (b.sortOrder ?? 0) : 0
+    return bOrder - aOrder
+  })
 }

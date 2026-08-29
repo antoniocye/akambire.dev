@@ -20,6 +20,7 @@ export default defineConfig({
         site: fromProjectRoot('./index.html'),
         vsoProofLab: fromProjectRoot('./blog/vso-proof-lab/index.html'),
         vsoProofLabDayTwo: fromProjectRoot('./blog/vso-proof-lab/jour-2/index.html'),
+        vsoProofLabDayThree: fromProjectRoot('./blog/vso-proof-lab/jour-3/index.html'),
       },
     },
   },

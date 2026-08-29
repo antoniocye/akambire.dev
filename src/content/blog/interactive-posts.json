@@ -5,6 +5,7 @@
       "title": "Grand MCA Challenge Counterexamples",
       "date": "2026-08-12",
       "path": "grand-mca-challenge-counterexamples/",
+      "sortOrder": 0,
       "description": "An interactive notebook on Reed–Solomon codes, correlated agreement, and locator-polynomial counterexamples."
     },
     {
@@ -12,6 +13,7 @@
       "title": "VSO Proof Lab · Jour 1",
       "date": "2026-08-25",
       "path": "vso-proof-lab/",
+      "sortOrder": 1,
       "description": "Five olympiad problems in French, with timed stages, progressive hints, complete solutions, and recap questions."
     },
     {
@@ -19,7 +21,16 @@
       "title": "VSO Proof Lab · Jour 2",
       "date": "2026-08-25",
       "path": "vso-proof-lab/jour-2/",
+      "sortOrder": 2,
       "description": "Ten olympiad problems in French that build on Day 1, with timed stages, progressive hints, complete solutions, and recap questions."
+    },
+    {
+      "slug": "vso-proof-lab-jour-3",
+      "title": "VSO Proof Lab · Jour 3",
+      "date": "2026-08-29",
+      "path": "vso-proof-lab/jour-3/",
+      "sortOrder": 3,
+      "description": "Ten advanced olympiad problems in French, with timed stages, progressive hints, complete solutions, and recap questions."
     }
   ]
 }

@@ -22,4 +22,5 @@ export type BlogPost =
       date: string
       url: string
       description?: string
+      sortOrder?: number
     }

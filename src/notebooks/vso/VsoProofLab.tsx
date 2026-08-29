@@ -645,6 +645,7 @@ export default function Home() {
       <a className="wordmark" href="#top"><span className="mark">VSO</span><span><b>VSO Proof Lab</b><small>Un projet de CMath Burkina</small></span></a>
       <nav className="notebook-actions" aria-label="Navigation du cahier">
         <a className="day-link" href="/blog/vso-proof-lab/jour-2/">Jour 2</a>
+        <a className="day-link" href="/blog/vso-proof-lab/jour-3/">Jour 3</a>
         <a className="notebook-back" href="/#blog">← Interactive Notebooks</a>
       </nav>
     </header>
