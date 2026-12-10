@@ -16,7 +16,7 @@ export default function InteractiveNotebookTemplate() {
   return (
     <main className="interactive-notebook" id="top">
       <header className="notebook-header">
-        <a href="/#blog">← Interactive Notebooks</a>
+        <a href="/blog">← Interactive Notebooks</a>
         <span>akambire.dev</span>
       </header>
 

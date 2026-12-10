@@ -1,6 +1,7 @@
 import type { BlogPost } from './types'
 import pdfManifest from '../content/blog/pdf-posts.json'
 import interactiveManifest from '../content/blog/interactive-posts.json'
+import linkManifest from '../content/blog/link-posts.json'
 
 type PdfManifest = {
   posts: Array<{
@@ -9,6 +10,18 @@ type PdfManifest = {
     date: string
     file: string
     description?: string
+    collection?: 'class-notes'
+  }>
+}
+
+type LinkManifest = {
+  posts: Array<{
+    slug: string
+    title: string
+    date: string
+    url: string
+    description?: string
+    collection?: 'class-notes'
   }>
 }
 
@@ -93,7 +106,13 @@ export function getPdfPosts(): BlogPost[] {
     date: p.date,
     url: `/blog/${p.file}`,
     description: p.description,
+    collection: p.collection,
   }))
+}
+
+export function getLinkPosts(): BlogPost[] {
+  const m = linkManifest as LinkManifest
+  return m.posts.map((p) => ({ kind: 'link' as const, ...p }))
 }
 
 export function getInteractivePosts(): BlogPost[] {
@@ -110,7 +129,7 @@ export function getInteractivePosts(): BlogPost[] {
 }
 
 export function getAllPosts(): BlogPost[] {
-  return [...getMarkdownPosts(), ...getPdfPosts(), ...getInteractivePosts()].sort((a, b) => {
+  return [...getMarkdownPosts(), ...getPdfPosts(), ...getLinkPosts(), ...getInteractivePosts()].sort((a, b) => {
     const byDate = b.date.localeCompare(a.date)
     if (byDate !== 0) return byDate
     const aOrder = a.kind === 'interactive' ? (a.sortOrder ?? 0) : 0

@@ -69,66 +69,42 @@ function formatDate(iso: string): string {
   }).format(d)
 }
 
-function BlogPostCard({
+/** One line per post: title and date, then the description cut to the line width. */
+function BlogLink({
   post,
   onOpenMarkdown,
 }: {
   post: BlogPost
   onOpenMarkdown: (slug: string) => void
 }) {
-  const badge =
-    post.kind === 'markdown'
-      ? 'Writing'
-      : post.kind === 'pdf'
-        ? 'PDF'
-        : 'Interactive notebook'
   const excerpt =
     post.kind === 'markdown'
-      ? post.summary ??
-        (() => {
-          const plain = post.body.replace(/\s+/g, ' ').trim()
-          return plain.length > 140 ? `${plain.slice(0, 140)}…` : plain
-        })()
-      : post.description ??
-        (post.kind === 'pdf' ? 'PDF document' : 'Interactive notebook')
-
-  if (post.kind !== 'markdown') {
-    return (
-      <a
-        href={post.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`blog-card blog-card--external-link${
-          post.kind === 'interactive' ? ' blog-card--notebook' : ''
-        }`}
-      >
-        <span className="blog-card-badge">{badge}</span>
-        <h3 className="blog-card-title">{post.title}</h3>
-        <time className="blog-card-date" dateTime={post.date}>
-          {formatDate(post.date)}
-        </time>
-        <p className="blog-card-excerpt">{excerpt}</p>
-        <span className="blog-card-cta">
-          {post.kind === 'pdf' ? 'Open PDF →' : 'Open notebook →'}
-        </span>
-      </a>
-    )
-  }
-
+      ? post.summary ?? post.body.replace(/[#*_`>[\]]/g, '').replace(/\s+/g, ' ').trim()
+      : post.description ?? ''
+  const external = post.kind !== 'markdown'
   return (
-    <button
-      type="button"
-      className="blog-card"
-      onClick={() => onOpenMarkdown(post.slug)}
-    >
-      <span className="blog-card-badge">{badge}</span>
-      <h3 className="blog-card-title">{post.title}</h3>
-      <time className="blog-card-date" dateTime={post.date}>
-        {formatDate(post.date)}
-      </time>
-      <p className="blog-card-excerpt">{excerpt}</p>
-      <span className="blog-card-cta">Read →</span>
-    </button>
+    <li className="blog-link">
+      <a
+        href={external ? post.url : `/blog/${encodeURIComponent(post.slug)}`}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        onClick={(e) => {
+          if (external || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+          e.preventDefault()
+          onOpenMarkdown(post.slug)
+        }}
+      >
+        <span className="blog-link-row">
+          <span className="blog-link-title">
+            {post.title}
+            {post.kind === 'pdf' && <span className="blog-link-kind"> (PDF)</span>}
+          </span>
+          <time className="blog-link-date" dateTime={post.date}>
+            {formatDate(post.date)}
+          </time>
+        </span>
+        {excerpt && <span className="blog-link-desc">{excerpt}</span>}
+      </a>
+    </li>
   )
 }
 
@@ -199,7 +175,7 @@ export function BlogMode({ selectedSlug, onSelectSlug }: BlogModeProps) {
   const [query, setQuery] = useState('')
   const openedLinkedSlugRef = useRef<string | null>(null)
 
-  /** Linked posts open in a new tab; clear hash/deep-link state so we stay on the index */
+  /** `/blog/<slug>` for a PDF, notebook or link goes straight to that page. */
   useEffect(() => {
     if (!selectedSlug) {
       openedLinkedSlugRef.current = null
@@ -213,9 +189,8 @@ export function BlogMode({ selectedSlug, onSelectSlug }: BlogModeProps) {
       return
     }
     openedLinkedSlugRef.current = selectedSlug
-    window.open(post.url, '_blank', 'noopener,noreferrer')
-    onSelectSlug(null)
-  }, [selectedSlug, posts, onSelectSlug])
+    window.location.replace(post.url)
+  }, [selectedSlug, posts])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -239,7 +214,10 @@ export function BlogMode({ selectedSlug, onSelectSlug }: BlogModeProps) {
     [posts, selectedSlug],
   )
 
-  const writing = filtered.filter((post) => post.kind !== 'interactive')
+  const isClassNotes = (post: BlogPost) =>
+    (post.kind === 'pdf' || post.kind === 'link') && post.collection === 'class-notes'
+  const classNotes = filtered.filter(isClassNotes)
+  const writing = filtered.filter((post) => post.kind !== 'interactive' && !isClassNotes(post))
   const notebooks = filtered.filter((post) => post.kind === 'interactive')
 
   if (selectedSlug && !selected) {
@@ -264,31 +242,16 @@ export function BlogMode({ selectedSlug, onSelectSlug }: BlogModeProps) {
   return (
     <div className="blog-mode">
       <header className="blog-index-header">
-        <div className="blog-index-intro">
-          <h2 className="blog-index-title">Notes and Writing</h2>
-          <p className="blog-index-lede">
-            Essays, technical notes, and longer writeups.
-          </p>
-        </div>
-        <label className="blog-search">
-          <span className="blog-search-label">Search</span>
-          <input
-            type="search"
-            className="blog-search-input"
-            placeholder="Filter by title or content…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            autoComplete="off"
-          />
-        </label>
-        <nav className="blog-collection-nav" aria-label="Blog collections">
-          <button type="button" disabled={writing.length === 0} onClick={() => document.getElementById('writing-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
-            Writing <span>{writing.length}</span>
-          </button>
-          <button type="button" disabled={notebooks.length === 0} onClick={() => document.getElementById('notebooks-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
-            Interactive Notebooks <span>{notebooks.length}</span>
-          </button>
-        </nav>
+        <h2 className="blog-index-title">Writing and notes</h2>
+        <input
+          type="search"
+          className="blog-search-input"
+          placeholder="Search"
+          aria-label="Search posts"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          autoComplete="off"
+        />
       </header>
 
       {filtered.length === 0 ? (
@@ -301,40 +264,50 @@ export function BlogMode({ selectedSlug, onSelectSlug }: BlogModeProps) {
         <div className="blog-collections">
           {writing.length > 0 && (
             <section className="blog-collection" aria-labelledby="writing-heading">
-              <div className="blog-collection-heading">
-                <h3 id="writing-heading">Writing</h3>
-                <span>{writing.length}</span>
-              </div>
-              <div className="blog-grid">
+              <h3 id="writing-heading" className="blog-collection-title">
+                Writing
+              </h3>
+              <ul className="blog-links">
                 {writing.map((post) => (
-                  <BlogPostCard
+                  <BlogLink
                     key={`${post.kind}-${post.slug}`}
                     post={post}
                     onOpenMarkdown={(slug) => onSelectSlug(slug)}
                   />
                 ))}
-              </div>
+              </ul>
             </section>
           )}
-
-          {notebooks.length > 0 && (
-            <section className="blog-collection blog-collection--notebooks" aria-labelledby="notebooks-heading">
-              <div className="blog-collection-heading">
-                <div>
-                  <h3 id="notebooks-heading">Interactive Notebooks</h3>
-                  <p>Made with AI</p>
-                </div>
-                <span>{notebooks.length}</span>
-              </div>
-              <div className="blog-grid blog-grid--notebooks">
-                {notebooks.map((post) => (
-                  <BlogPostCard
+          {classNotes.length > 0 && (
+            <section className="blog-collection" aria-labelledby="class-notes-heading">
+              <h3 id="class-notes-heading" className="blog-collection-title">
+                Class notes
+              </h3>
+              <ul className="blog-links">
+                {classNotes.map((post) => (
+                  <BlogLink
                     key={`${post.kind}-${post.slug}`}
                     post={post}
                     onOpenMarkdown={(slug) => onSelectSlug(slug)}
                   />
                 ))}
-              </div>
+              </ul>
+            </section>
+          )}
+          {notebooks.length > 0 && (
+            <section className="blog-collection" aria-labelledby="notebooks-heading">
+              <h3 id="notebooks-heading" className="blog-collection-title">
+                Interactive notebooks<span className="blog-collection-note"> · Made with AI</span>
+              </h3>
+              <ul className="blog-links">
+                {notebooks.map((post) => (
+                  <BlogLink
+                    key={`${post.kind}-${post.slug}`}
+                    post={post}
+                    onOpenMarkdown={(slug) => onSelectSlug(slug)}
+                  />
+                ))}
+              </ul>
             </section>
           )}
         </div>

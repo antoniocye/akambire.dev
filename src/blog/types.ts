@@ -14,6 +14,16 @@ export type BlogPost =
       date: string
       url: string
       description?: string
+      collection?: 'class-notes'
+    }
+  | {
+      kind: 'link'
+      slug: string
+      title: string
+      date: string
+      url: string
+      description?: string
+      collection?: 'class-notes'
     }
   | {
       kind: 'interactive'

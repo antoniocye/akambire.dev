@@ -1,6 +1,6 @@
 # Interactive notebooks
 
-Interactive notebooks are a separate collection from the writing archive. Each notebook is a standalone page with its own visual language and interactions, but it should remain easy to return to `akambire.dev/#blog`.
+Interactive notebooks are a separate collection from the writing archive. Each notebook is a standalone page with its own visual language and interactions, but it should remain easy to return to `akambire.dev/blog`.
 
 ## Add a notebook
 

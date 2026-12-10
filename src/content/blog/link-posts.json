@@ -1,0 +1,12 @@
+{
+  "posts": [
+    {
+      "slug": "practice-cards",
+      "title": "Practice cards: Math 210A and CS144",
+      "date": "2026-12-09",
+      "url": "/cards/",
+      "collection": "class-notes",
+      "description": "The flashcards I studied from for my Fall 2026 finals, with spaced repetition. Your progress stays in your own browser."
+    }
+  ]
+}
